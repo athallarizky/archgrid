@@ -1,0 +1,102 @@
+{
+  "nodes": [
+    {
+      "id": "app",
+      "label": { "en": "Application", "id": "Aplikasi" },
+      "sublabel": { "en": "No key in its settings", "id": "Tanpa key di pengaturannya" },
+      "layer": 0,
+      "row": 0,
+      "kind": "client"
+    },
+    {
+      "id": "ci",
+      "label": { "en": "GitHub Actions", "id": "GitHub Actions" },
+      "sublabel": { "en": "Deploy pipeline", "id": "Pipeline deploy" },
+      "layer": 0,
+      "row": 1,
+      "kind": "external"
+    },
+    {
+      "id": "mi",
+      "label": { "en": "Managed identity", "id": "Managed identity" },
+      "sublabel": { "en": "One per app", "id": "Satu per aplikasi" },
+      "layer": 1,
+      "row": 0,
+      "kind": "service",
+      "group": "Azure"
+    },
+    {
+      "id": "oidc",
+      "label": { "en": "OIDC federation", "id": "Federasi OIDC" },
+      "sublabel": { "en": "Short-lived token", "id": "Token berumur pendek" },
+      "layer": 1,
+      "row": 1,
+      "kind": "service",
+      "group": "Azure"
+    },
+    {
+      "id": "entra",
+      "label": { "en": "Entra ID", "id": "Entra ID" },
+      "sublabel": { "en": "Issues the token", "id": "Menerbitkan token" },
+      "layer": 2,
+      "row": 0,
+      "kind": "service",
+      "group": "Azure"
+    },
+    {
+      "id": "rbac",
+      "label": { "en": "RBAC data-plane roles", "id": "Role data-plane RBAC" },
+      "sublabel": { "en": "Only what each app needs", "id": "Hanya yang dibutuhkan tiap aplikasi" },
+      "layer": 3,
+      "row": 0,
+      "kind": "service",
+      "group": "Azure"
+    },
+    {
+      "id": "openai",
+      "label": { "en": "Azure OpenAI", "id": "Azure OpenAI" },
+      "sublabel": { "en": "Local auth off", "id": "Auth lokal dimatikan" },
+      "layer": 4,
+      "row": 0,
+      "kind": "ai",
+      "group": "Azure"
+    },
+    {
+      "id": "search",
+      "label": { "en": "Azure AI Search", "id": "Azure AI Search" },
+      "layer": 4,
+      "row": 1,
+      "kind": "data",
+      "group": "Azure"
+    },
+    {
+      "id": "storage",
+      "label": { "en": "Azure Storage", "id": "Azure Storage" },
+      "sublabel": { "en": "Shared key off", "id": "Shared key dimatikan" },
+      "layer": 4,
+      "row": 2,
+      "kind": "data",
+      "group": "Azure"
+    },
+    {
+      "id": "cosmos",
+      "label": { "en": "Cosmos DB", "id": "Cosmos DB" },
+      "sublabel": { "en": "Local auth off", "id": "Auth lokal dimatikan" },
+      "layer": 4,
+      "row": 3,
+      "kind": "data",
+      "group": "Azure"
+    }
+  ],
+  "edges": [
+    { "from": "app", "to": "mi" },
+    { "from": "ci", "to": "oidc" },
+    { "from": "mi", "to": "entra", "label": { "en": "token request", "id": "minta token" } },
+    { "from": "oidc", "to": "entra", "label": { "en": "federated", "id": "terfederasi" } },
+    { "from": "entra", "to": "rbac" },
+    { "from": "rbac", "to": "openai" },
+    { "from": "rbac", "to": "search" },
+    { "from": "rbac", "to": "storage" },
+    { "from": "rbac", "to": "cosmos" }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "nodes": [
+    {
+      "id": "caller",
+      "label": { "en": "Caller", "id": "Penelepon" },
+      "sublabel": { "en": "Browser calls over WebRTC", "id": "Panggilan browser melalui WebRTC" },
+      "layer": 0,
+      "row": 0,
+      "kind": "client"
+    },
+    {
+      "id": "supervisor",
+      "label": "Supervisor",
+      "sublabel": { "en": "Next.js operator console", "id": "Console operator Next.js" },
+      "layer": 0,
+      "row": 2,
+      "kind": "human"
+    },
+    {
+      "id": "media",
+      "label": "LiveKit media",
+      "sublabel": { "en": "Self-hosted on zonal VMs", "id": "Self-hosted di VM zonal" },
+      "layer": 1,
+      "row": 0,
+      "kind": "service"
+    },
+    {
+      "id": "backend",
+      "label": "FastAPI realtime backend",
+      "sublabel": { "en": "Cancellable tools with a 2.5 s budget", "id": "Tool yang bisa dibatalkan dengan batas waktu 2,5 detik" },
+      "layer": 2,
+      "row": 1,
+      "kind": "service"
+    },
+    {
+      "id": "realtime",
+      "label": "Azure OpenAI Realtime",
+      "sublabel": { "en": "Speech to speech, barge-in", "id": "Speech-to-speech, barge-in" },
+      "layer": 3,
+      "row": 0,
+      "kind": "ai"
+    },
+    {
+      "id": "search",
+      "label": "Azure AI Search",
+      "sublabel": { "en": "Hybrid and semantic search", "id": "Hybrid dan semantic search" },
+      "layer": 3,
+      "row": 1,
+      "kind": "data"
+    },
+    {
+      "id": "cosmos",
+      "label": "Cosmos DB",
+      "sublabel": { "en": "Atomic writes and dead-letter replay", "id": "Atomic write dan replay dead-letter" },
+      "layer": 3,
+      "row": 2,
+      "kind": "data"
+    },
+    {
+      "id": "ingest",
+      "label": { "en": "Knowledge ingestion", "id": "Pengisian knowledge base" },
+      "sublabel": { "en": "Durable Functions, Document Intelligence", "id": "Durable Functions, Document Intelligence" },
+      "layer": 4,
+      "row": 1,
+      "kind": "service"
+    }
+  ],
+  "edges": [
+    { "from": "caller", "to": "media", "label": "WebRTC audio" },
+    { "from": "media", "to": "backend", "label": { "en": "audio stream", "id": "stream audio" } },
+    { "from": "backend", "to": "realtime", "label": "speech to speech" },
+    { "from": "backend", "to": "search", "label": "grounding tools" },
+    { "from": "backend", "to": "cosmos", "label": { "en": "calls, transcripts", "id": "panggilan, transkrip" } },
+    { "from": "supervisor", "to": "backend", "label": { "en": "takeover, hand-back", "id": "ambil alih, kembalikan" } },
+    { "from": "ingest", "to": "search", "label": "index", "async": true }
+  ]
+}

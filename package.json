@@ -1,0 +1,43 @@
+{
+  "name": "archgrid",
+  "version": "0.2.0",
+  "description": "Standalone, deterministic architecture diagram studio, CLI renderer (SVG/PNG/WebP), and agentic skill for codebases.",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "keywords": [
+    "architecture-diagram",
+    "svg",
+    "system-design",
+    "agentic-workflow",
+    "cli",
+    "react"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "diagram:validate": "bun run cli/validate.ts",
+    "diagram:optimize": "bun run cli/optimize.ts",
+    "diagram:render": "bun run cli/render.ts"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sharp": "^0.35.6",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.3"
+  }
+}
